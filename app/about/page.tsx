@@ -28,6 +28,8 @@ import {
 import { getSortedWorkExperiences } from "@/lib/data/work"
 import { getWorkProjects } from "@/lib/data/projects"
 import { calculateDuration, formatDateRange } from "@/lib/format"
+import { getCertificationProviders } from "@/lib/data/certifications"
+import { Certifications } from "@/components/certifications"
 
 export default function AboutPage() {
   return (
@@ -248,6 +250,19 @@ export default function AboutPage() {
                   </p>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Certifications */}
+        <section>
+          <Card>
+            <CardContent className="p-8">
+              <h2 className="text-3xl font-bold mb-6 flex items-center">
+                <Award className="mr-3 h-8 w-8 text-teal-600" />
+                Certifications
+              </h2>
+              <Certifications providers={getCertificationProviders()} />
             </CardContent>
           </Card>
         </section>

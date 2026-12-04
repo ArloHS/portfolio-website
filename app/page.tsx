@@ -7,6 +7,8 @@ import Image from "next/image"
 import { getSortedWorkExperiences } from "@/lib/data/work"
 import { getHomeFeaturedProjects, getWorkProjects } from "@/lib/data/projects"
 import { calculateDuration, formatDateRange } from "@/lib/format"
+import { getCertificationProviders } from "@/lib/data/certifications"
+import { Certifications } from "@/components/certifications"
 import { ArrowRight, Code, Database, LineChart, ChevronRight, GraduationCap, Award, BookOpen, BarChart3, Brain, Cloud, Cog, Server, Zap, Calendar, Clock, MapPin, Briefcase, School, MessageSquareText } from "lucide-react"
 
 export default function Home() {
@@ -106,6 +108,11 @@ export default function Home() {
               details="Professional Certification"
               description="Comprehensive training in Web Development Foundations, Interactive Websites, Front-End & Back-End Development, and Full-Stack Development"
             />
+          </div>
+
+          <div className="max-w-4xl mx-auto mt-12">
+            <h3 className="text-2xl font-bold text-center mb-6">Certifications</h3>
+            <Certifications providers={getCertificationProviders()} />
           </div>
 
           <div className="text-center mt-12">
