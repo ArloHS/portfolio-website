@@ -11,6 +11,19 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   title: "Arlo Steyn - Data & AI Professional",
   description: "Portfolio of Arlo Steyn, Data & AI Professional",
+  openGraph: {
+    title: "Arlo Steyn - Data & AI Professional",
+    description:
+      "I use mathematics, programming, and machine learning to build practical solutions for complex problems.",
+    siteName: "Arlo Steyn",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Arlo Steyn - Data & AI Professional",
+    description:
+      "I use mathematics, programming, and machine learning to build practical solutions for complex problems.",
+  },
     generator: 'v0.dev'
 }
 
