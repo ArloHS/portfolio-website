@@ -230,25 +230,6 @@ export default function AboutPage() {
                     technical and other subjects.
                   </p>
                 </div>
-
-                <div className="border-l-4 border-blue-600 pl-6">
-                  <div className="flex items-start space-x-3 mb-3">
-                    <BookOpen className="h-6 w-6 text-blue-600 mt-1" />
-                    <div>
-                      <h3 className="text-xl font-semibold">Full-Stack Engineer Certification</h3>
-                      <p className="text-blue-600 dark:text-blue-400 font-medium">The Code Academy</p>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">Completed 2023</p>
-                      <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">
-                        Professional Certification
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-slate-600 dark:text-slate-400">
-                    Comprehensive training covering Web Development Foundations, Building Interactive Websites,
-                    Front-End Development, Back-End Development, and Full-Stack Development. Gained practical experience
-                    in modern web technologies and development practices.
-                  </p>
-                </div>
               </div>
             </CardContent>
           </Card>

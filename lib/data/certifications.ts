@@ -4,7 +4,8 @@
 // site no matter how many certifications it has. To add a certification from an
 // existing provider, add a line to that provider's `certifications`. To add a new
 // provider, add a new entry with its logo in public/images/.
-// Dates are "YYYY-MM-DD"; leave out `expires` if the certification does not expire.
+// Dates are "YYYY-MM-DD" (or just "YYYY" if that is all you know); leave out
+// `expires` if the certification does not expire.
 
 export type Certification = {
   name: string
@@ -13,6 +14,8 @@ export type Certification = {
   credentialId?: string
   /** Public verification page. */
   url?: string
+  /** Optional one or two lines about what the certification covers. */
+  description?: string
 }
 
 export type CertificationProvider = {
@@ -20,7 +23,8 @@ export type CertificationProvider = {
   name: string
   /** Who issues the certificates, if different from the provider name. */
   issuer?: string
-  logo: string
+  /** Logo in public/images/. Without one, a generic certificate icon is shown. */
+  logo?: string
   certifications: Certification[]
 }
 
@@ -37,6 +41,18 @@ export const certificationProviders: CertificationProvider[] = [
         expires: "2028-10-28",
         credentialId: "198509506",
         url: "https://credentials.databricks.com/1e84dbb2-5964-4fd6-b300-7ba415dac178",
+      },
+    ],
+  },
+  {
+    id: "code-academy",
+    name: "The Code Academy",
+    certifications: [
+      {
+        name: "Full-Stack Engineer Certification",
+        issued: "2023",
+        description:
+          "Comprehensive training covering Web Development Foundations, Building Interactive Websites, Front-End Development, Back-End Development, and Full-Stack Development. Gained practical experience in modern web technologies and development practices.",
       },
     ],
   },

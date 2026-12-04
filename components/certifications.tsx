@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
+import { Award, ExternalLink, ChevronDown, ChevronUp } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { CertificationProvider } from "@/lib/data/certifications"
@@ -11,7 +11,9 @@ import type { CertificationProvider } from "@/lib/data/certifications"
 const VISIBLE = 3
 
 const formatDate = (date: string) =>
-  new Date(date + "T00:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })
+  date.length === 4
+    ? date
+    : new Date(date + "T00:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })
 
 function ProviderCard({ provider }: { provider: CertificationProvider }) {
   const [expanded, setExpanded] = useState(false)
@@ -22,8 +24,12 @@ function ProviderCard({ provider }: { provider: CertificationProvider }) {
     <Card className="transition-all hover:shadow-md">
       <CardContent className="p-6">
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-12 h-12 relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white flex-shrink-0">
-            <Image src={provider.logo} alt={`${provider.name} logo`} fill className="object-cover" />
+          <div className="w-12 h-12 relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white flex-shrink-0 flex items-center justify-center">
+            {provider.logo ? (
+              <Image src={provider.logo} alt={`${provider.name} logo`} fill className="object-cover" />
+            ) : (
+              <Award className="h-6 w-6 text-teal-600" />
+            )}
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-xl font-bold">{provider.name}</h3>
@@ -43,6 +49,9 @@ function ProviderCard({ provider }: { provider: CertificationProvider }) {
                   Issued {formatDate(cert.issued)}
                   {cert.expires && <> · Valid until {formatDate(cert.expires)}</>}
                 </p>
+                {cert.description && (
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{cert.description}</p>
+                )}
               </div>
               {cert.url && (
                 <a

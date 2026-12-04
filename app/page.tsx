@@ -99,15 +99,6 @@ export default function Home() {
               details="6 Distinctions • 84% Average"
               description="Subjects: English, Afrikaans, Mathematics, Life Orientation, Information Technology, Tourism, Business Studies"
             />
-
-            <QualificationCard
-              icon={<BookOpen className="h-8 w-8 text-blue-600" />}
-              title="Full-Stack Engineer Certification"
-              institution="The Code Academy"
-              period="Completed 2023"
-              details="Professional Certification"
-              description="Comprehensive training in Web Development Foundations, Interactive Websites, Front-End & Back-End Development, and Full-Stack Development"
-            />
           </div>
 
           <div className="max-w-4xl mx-auto mt-12">
