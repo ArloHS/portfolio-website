@@ -38,7 +38,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-20">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Data Scientist & ML Engineer</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Data & AI Professional</h1>
           <p className="text-xl md:text-2xl max-w-2xl mx-auto mb-8 text-slate-300">
             I use mathematics, programming, and machine learning to build practical solutions for complex problems.
           </p>
@@ -56,7 +56,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-center mb-8">About Me</h2>
           <div className="max-w-3xl mx-auto space-y-6 text-slate-700 dark:text-slate-300">
             <p>
-              I am a Data Scientist with a strong Computer Science foundation, skilled in working across the 
+              I am a Data & AI Professional with a strong Computer Science foundation, skilled in working across the 
               intersection of mathematics, statistics, and programming. My background includes linear algebra, 
               calculus, probability, optimization, and advanced statistical methods such as hypothesis testing, 
               predictive modeling, and stochastic processes.

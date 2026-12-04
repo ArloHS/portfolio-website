@@ -65,7 +65,7 @@ export default function AboutPage() {
               <div className="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-slate-900">
                 <Image
                   src="/images/pic_of_me_2.jpg"
-                  alt="Arlo Steyn - Data Science Student"
+                  alt="Arlo Steyn - Data & AI Professional"
                   fill
                   className="object-cover"
                   priority
@@ -91,7 +91,7 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-slate-700 dark:text-slate-300">
                 <p>
-                  As a dedicated Data Scientist with a strong background in computer science, I bring a
+                  As a dedicated Data & AI Professional with a strong background in computer science, I bring a
                   unique blend of advanced mathematical rigor, statistical modeling expertise, and programming
                   proficiency. My degree has provided me with a deep understanding of core mathematical concepts such as
                   linear algebra, calculus, probability, and optimization, alongside advanced statistical methods like
