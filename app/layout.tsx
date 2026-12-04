@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     description:
       "I use mathematics, programming, and machine learning to build practical solutions for complex problems.",
   },
-    generator: 'v0.dev'
 }
 
 export default function RootLayout({

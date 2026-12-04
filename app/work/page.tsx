@@ -3,43 +3,12 @@ import { Badge } from "@/components/ui/badge"
 import { Briefcase, MapPin, Calendar, Clock, ChevronRight } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-const workData = [{
-  id: "artefact", company: "Artefact (prev AdvanceGuidance)", logo: "/images/artefact.jpg", role: "Senior Machine Learning Engineer", startDate: "2026-09", endDate: null, location: "South Africa",
-  companyDescription: "Artefact is a global data and AI consulting firm. Following its acquisition of Cape Town-based AdvanceGuidance, Artefact South Africa helps organisations turn data and artificial intelligence into scalable business solutions.",
-  technologies: ["Python", "SQL", "MLOps", "Machine Learning", "Generative AI", "Kubernetes", "CI/CD", "Azure Databricks", "Docker", "Model Deployment", "Model Monitoring"],
-}, {
-  id: "unifi-africa", company: "Unifi Africa", logo: "/images/unifi.png", role: "Data Scientist", startDate: "2026-01", endDate:"2026-09", location: "South Africa",
-  companyDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.",
-  technologies: ["Python", "SQL", "Machine Learning", "Predictive Modeling", "XGBoost", "Scikit-learn"],
-}]
-const formatDateRange = (start: string, end: string | null) => `${new Date(start + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" })} - ${end ? new Date(end + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "Present"}`
-const calculateDuration = (start: string, end: string | null): string => {
-  if (!end) return "Current"
-
-  const [startYear, startMonth] = start.split("-").map(Number)
-  const [endYear, endMonth] = end.split("-").map(Number)
-
-  const totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth) + 1
-
-  if (totalMonths <= 0) return "Less than a month"
-
-  const years = Math.floor(totalMonths / 12)
-  const months = totalMonths % 12
-
-  if (years === 0) {
-    return months === 1 ? "1 month" : `${months} months`
-  }
-
-  const yearPart = years === 1 ? "1 year" : `${years} years`
-  if (months === 0) return yearPart
-  const monthPart = months === 1 ? "1 month" : `${months} months`
-  return `${yearPart}, ${monthPart}`
-}
-const getWorkProjects = (id: string) => id === "unifi-africa" ? [{ id: "model-health-dashboard", title: "Model Health Dashboard Owner" }, { id: "collections-prioritization-model", title: "Collections Prioritization Model" }, { id: "organogram", title: "Organogram" }, { id: "scorecard-builder", title: "Scorecard Builder" }] : []
+import { getSortedWorkExperiences } from "@/lib/data/work"
+import { getWorkProjects } from "@/lib/data/projects"
+import { calculateDuration, formatDateRange } from "@/lib/format"
 
 export default function WorkPage() {
-  const sortedWorkExperiences = [...workData].sort((a, b) => String(b.startDate).localeCompare(String(a.startDate)))
-  const workExperiences = sortedWorkExperiences
+  const workExperiences = getSortedWorkExperiences()
 
   return (
     <div className="container mx-auto px-4 py-12">

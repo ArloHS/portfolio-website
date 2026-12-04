@@ -4,34 +4,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import Image from "next/image"
+import { getSortedWorkExperiences } from "@/lib/data/work"
+import { getHomeFeaturedProjects, getWorkProjects } from "@/lib/data/projects"
+import { calculateDuration, formatDateRange } from "@/lib/format"
 import { ArrowRight, Code, Database, LineChart, ChevronRight, GraduationCap, Award, BookOpen, BarChart3, Brain, Cloud, Cog, Server, Zap, Calendar, Clock, MapPin, Briefcase, School, MessageSquareText } from "lucide-react"
-const workExperiences = [{ id: "artefact", company: "Artefact (prev AdvanceGuidance)", logo: "/images/artefact.jpg", role: "Senior Machine Learning Engineer", startDate: "2026-09", endDate: null, location: "South Africa", companyDescription: "Artefact is a global data and AI consulting firm. Following its acquisition of Cape Town-based AdvanceGuidance, Artefact South Africa helps organisations turn data and artificial intelligence into scalable business solutions.", jobDescription: "As a Senior Machine Learning Engineer, I build production-grade machine learning systems with reliable data pipelines, model deployment, MLOps, CI/CD, monitoring, and observability.", technologies: ["Python", "SQL", "MLOps", "Machine Learning", "Generative AI", "Kubernetes", "CI/CD"] }, { id: "unifi-africa", company: "Unifi Africa", logo: "/images/unifi.png", role: "Data Scientist", startDate: "2026-01", endDate: "2026-09", location: "South Africa", companyDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.", jobDescription: "I apply machine learning and statistical modeling to improve collections, credit risk, and customer outcomes.", technologies: ["Python", "SQL"] }]
-const getSortedWorkExperiences = () => workExperiences
-const formatMonth = (ym: string) => new Date(ym + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" })
-const formatDateRange = (start: string, end: string | null) => `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`
-const calculateDuration = (start: string, end: string | null): string => {
-  if (!end) return "Current"
-
-  const [startYear, startMonth] = start.split("-").map(Number)
-  const [endYear, endMonth] = end.split("-").map(Number)
-
-  const totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth) + 1
-
-  if (totalMonths <= 0) return "Less than a month"
-
-  const years = Math.floor(totalMonths / 12)
-  const months = totalMonths % 12
-
-  if (years === 0) {
-    return months === 1 ? "1 month" : `${months} months`
-  }
-
-  const yearPart = years === 1 ? "1 year" : `${years} years`
-  if (months === 0) return yearPart
-  const monthPart = months === 1 ? "1 month" : `${months} months`
-  return `${yearPart}, ${monthPart}`
-}
-const getWorkProjects = (id: string) => id === "unifi-africa" ? [{ id: "model-health-dashboard" }, { id: "collections-prioritization-model" }, { id: "organogram" }, { id: "scorecard-builder" }] : []
 
 export default function Home() {
   return (
@@ -336,43 +312,15 @@ export default function Home() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            <ProjectCard
-              title="Self-Healing ML Pipeline"
-              description="Autonomous machine learning pipeline with anomaly detection and remediation for retail time series forecasting using ensemble models and MLOps tools."
-              imageUrl="/images/DS471.jpg"
-              projectId="honours-project"
-            />
-            <ProjectCard
-              title="LLaMA Fine-Tuning"
-              description="Fine-tuned LLaMA-3B model on 39,668 Q&A pairs for domain-specific question answering using LoRA and UnSloth optimization."
-              imageUrl="/images/DS346.jpg"
-              projectId="llama-fine-tuning"
-            />
-
-            <ProjectCard
-              title="Fusion Collaborative App"
-              description="Real-time collaborative markdown note-taking web application with React.js, GraphQL, and WebSocket integration."
-              imageUrl="/images/CS343P2.png"
-              projectId="fusion-app"
-            />
-<ProjectCard
-        title="Unifi Uganda Revised Behaviour Scorecard"
-        description="Production LightGBM behaviour scorecard for Uganda repeat borrowers, built with PIT-safe features in BigQuery and deployed via ModelGarden."
-        imageUrl="/images/unifi_uganda.jpg"
-        projectId="unifi-uganda-behaviour-scorecard"
-      />
-      <ProjectCard
-        title="Collections Prioritisation Models"
-        description="Multi-country LightGBM collections scorecards ranking delinquent accounts by expected recovery across Kenya, Uganda, South Africa and Zambia."
-        imageUrl="/images/unifi_collections.jpg"
-        projectId="collections-prioritization-model"
-      />
-      <ProjectCard
-        title="Feature Store & Scoring Engine Refactor"
-        description="Refactor of Unifi’s shared feature store and scoring engine on ModelGarden, standardising pipelines and speeding up new model deployment."
-        imageUrl="/images/unifi_modelgarden.jpg"
-        projectId="feature-store-scoring-engine-refactor"
-      />
+            {getHomeFeaturedProjects().map((project) => (
+              <ProjectCard
+                key={project.id}
+                title={project.homeCard!.title}
+                description={project.homeCard!.blurb}
+                imageUrl={project.image}
+                projectId={project.id}
+              />
+            ))}
           </div>
 
           <div className="text-center">

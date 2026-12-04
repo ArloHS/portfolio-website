@@ -25,33 +25,9 @@ import {
   Dumbbell,
   Gamepad2,
 } from "lucide-react"
-const workExperiences = [{ id: "artefact", company: "Artefact (prev AdvanceGuidance)", logo: "/images/artefact.jpg", role: "Senior Machine Learning Engineer", startDate: "2026-09", endDate: null, location: "South Africa", companyDescription: "Artefact is a global data and AI consulting firm. Following its acquisition of Cape Town-based AdvanceGuidance, Artefact South Africa helps organisations turn data and artificial intelligence into scalable business solutions.", jobDescription: "As a Senior Machine Learning Engineer, I build production-grade machine learning systems with reliable data pipelines, model deployment, MLOps, CI/CD, monitoring, and observability.", technologies: ["Python", "SQL", "MLOps", "Machine Learning", "Generative AI", "Kubernetes", "CI/CD"] }, { id: "unifi-africa", company: "Unifi Africa", logo: "/images/unifi.png", role: "Data Scientist", startDate: "2026-01", endDate: "2026-09", location: "South Africa", companyDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.", jobDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.", technologies: ["Python", "SQL"] }]
-const getSortedWorkExperiences = () => workExperiences
-const formatMonth = (ym: string) => new Date(ym + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" })
-const formatDateRange = (start: string, end: string | null) => `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`
-const calculateDuration = (start: string, end: string | null): string => {
-  if (!end) return "Current"
-
-  const [startYear, startMonth] = start.split("-").map(Number)
-  const [endYear, endMonth] = end.split("-").map(Number)
-
-  const totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth) + 1
-
-  if (totalMonths <= 0) return "Less than a month"
-
-  const years = Math.floor(totalMonths / 12)
-  const months = totalMonths % 12
-
-  if (years === 0) {
-    return months === 1 ? "1 month" : `${months} months`
-  }
-
-  const yearPart = years === 1 ? "1 year" : `${years} years`
-  if (months === 0) return yearPart
-  const monthPart = months === 1 ? "1 month" : `${months} months`
-  return `${yearPart}, ${monthPart}`
-}
-const getWorkProjects = (id: string) => id === "unifi-africa" ? [{ id: "model-health-dashboard" }, { id: "collections-prioritization-model" }, { id: "organogram" }, { id: "scorecard-builder" }] : []
+import { getSortedWorkExperiences } from "@/lib/data/work"
+import { getWorkProjects } from "@/lib/data/projects"
+import { calculateDuration, formatDateRange } from "@/lib/format"
 
 export default function AboutPage() {
   return (
