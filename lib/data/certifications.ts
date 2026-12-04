@@ -45,12 +45,15 @@ export const certificationProviders: CertificationProvider[] = [
     ],
   },
   {
-    id: "code-academy",
-    name: "The Code Academy",
+    id: "codecademy",
+    name: "Codecademy",
+    logo: "/images/codecademy.png",
     certifications: [
       {
         name: "Full-Stack Engineer Certification",
-        issued: "2023",
+        issued: "2023-05-16",
+        credentialId: "E9427775-F",
+        url: "https://www.codecademy.com/profiles/css3429161901/certificates/ffd0f42cce1a44e9a0108b365047a0a6",
         description:
           "Comprehensive training covering Web Development Foundations, Building Interactive Websites, Front-End Development, Back-End Development, and Full-Stack Development. Gained practical experience in modern web technologies and development practices.",
       },
