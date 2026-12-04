@@ -56,8 +56,8 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-center mb-8">About Me</h2>
           <div className="max-w-3xl mx-auto space-y-6 text-slate-700 dark:text-slate-300">
             <p>
-              I am a Data & AI Professional with a strong Computer Science foundation, skilled in working across the 
-              intersection of mathematics, statistics, and programming. My background includes linear algebra, 
+              I am a Data & AI Professional with a strong foundation in data, computer science and statistics, skilled in working 
+              across the intersection of mathematics and programming. My background includes linear algebra, 
               calculus, probability, optimization, and advanced statistical methods such as hypothesis testing, 
               predictive modeling, and stochastic processes.
             </p>
@@ -67,7 +67,7 @@ export default function Home() {
                fine-tuning language models, or building data-driven applications that turn raw information into actionable insights.
             </p>
             <p>
-              If you'd like to learn more about my academic journey, practical experience, and personal projects,
+              If you'd like to learn more about my professional experience, projects, and education,
               explore the sections below.
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-2">Qualifications & Education</h2>
           <p className="text-center max-w-2xl mx-auto mb-12 text-slate-600 dark:text-slate-400">
-            My educational journey from high school to advanced data science and machine learning specialization.
+            Formal qualifications in data science, computer science and statistics, from school to postgraduate study.
           </p>
 
           <div className="max-w-4xl mx-auto space-y-6">
@@ -134,7 +134,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link href="/university">
               <Button size="lg" className="bg-teal-600 hover:bg-teal-700 mr-4">
-                View University Degree's
+                View University Degrees
               </Button>
             </Link>
             <Link href="/school">
@@ -149,9 +149,9 @@ export default function Home() {
       {/* Explore My Journeys */}
       <section className="py-16 bg-white dark:bg-slate-950">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-2">Explore My Journeys</h2>
+          <h2 className="text-3xl font-bold text-center mb-2">Explore My Background</h2>
           <p className="text-center max-w-2xl mx-auto mb-12 text-slate-600 dark:text-slate-400">
-            Check out my School, University and Work Experience.
+            Work experience, university and school.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

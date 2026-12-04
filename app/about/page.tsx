@@ -55,7 +55,7 @@ export default function AboutPage() {
       <section className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">About Me</h1>
         <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
-          Get to know the person behind the data science projects and academic achievements.
+          Get to know the person behind the work: production data and AI systems, research, and side projects.
         </p>
 
         {/* Personal Photo */}
@@ -91,7 +91,7 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-slate-700 dark:text-slate-300">
                 <p>
-                  As a dedicated Data & AI Professional with a strong background in computer science, I bring a
+                  As a dedicated Data & AI Professional with a strong background in data, computer science and statistics, I bring a
                   unique blend of advanced mathematical rigor, statistical modeling expertise, and programming
                   proficiency. My degree has provided me with a deep understanding of core mathematical concepts such as
                   linear algebra, calculus, probability, and optimization, alongside advanced statistical methods like
@@ -99,12 +99,12 @@ export default function AboutPage() {
                 </p>
                 <p>
                   This solid foundation equips me to solve complex, highly technical challenges at the intersection of
-                  data science and computer science. What started as curiosity about how data could tell stories has
+                  data, computer science and statistics. What started as curiosity about how data could tell stories has
                   evolved into a comprehensive skill set spanning machine learning, deep learning, natural language
                   processing, and software engineering.
                 </p>
                 <p>
-                  Beyond academics, I am committed to continuous growth and improvement. I embrace challenges with
+                  Beyond the technical work, I am committed to continuous growth and improvement. I embrace challenges with
                   enthusiasm and am dedicated to refining both my technical skills and my ability to communicate complex
                   findings effectively. This perspective shapes how I approach every project.
                 </p>
@@ -402,7 +402,7 @@ export default function AboutPage() {
                 <div className="space-y-4">
                   <h3 className="text-xl font-semibold">Bridging Theory & Practice</h3>
                   <p className="text-slate-600 dark:text-slate-400">
-                    My academic background provides a strong theoretical foundation, but I'm equally passionate about
+                    I have a strong theoretical foundation, and I care just as much about
                     practical implementation. I enjoy translating complex mathematical concepts into working solutions
                     that solve real-world problems.
                   </p>
@@ -497,7 +497,7 @@ export default function AboutPage() {
             <CardContent className="p-8 text-center">
               <h2 className="text-3xl font-bold mb-4">Looking Forward</h2>
               <p className="text-lg text-slate-600 dark:text-slate-400 mb-6 max-w-2xl mx-auto">
-                Having completed my bachelor’s degree, I’m now working as a Senior Machine Learning Engineer while pursuing a Master’s in Engineering with a focal in Data Science. I’m excited to keep applying my skills to real-world challenges, contribute to meaningful projects, and continue growing at the intersection of data science, machine learning, and AI.
+                I’m currently building production data and AI systems while completing a Master’s in Engineering (Data Science). I’m excited to keep applying my skills to real-world challenges, contribute to meaningful projects, and continue growing at the intersection of data science, machine learning, and AI.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/projects">

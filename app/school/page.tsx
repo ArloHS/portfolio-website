@@ -53,7 +53,7 @@ export default function SchoolPage() {
       <section className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">School Achievements</h1>
         <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-          My foundational academic journey and achievements that set the stage for my data science career.
+          My foundational academic journey and achievements that set the stage for my career in data, computer science and statistics.
         </p>
       </section>
 
