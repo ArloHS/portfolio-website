@@ -48,7 +48,8 @@ const getWorkProjects = (id: string): WorkProject[] => id === "unifi-africa" ? [
     technologies: ["ML Engineering", "Dataform", "BigQuery", "Bitbucket", "GCP"],
   },
 ] : []
-const formatDateRange = (start: string, end: string | null) => `${start} - ${end || "Present"}`
+const formatMonth = (ym: string) => new Date(ym + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" })
+const formatDateRange = (start: string, end: string | null) => `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`
 
 const unifiHighlights = [
   "Developed and productionised end-to-end credit risk scorecards, including behavioural scoring models that determine client risk categories and scores.",

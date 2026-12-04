@@ -607,7 +607,7 @@ const projects: Project[] = [
     additionalCategories: ["datascience", "work"],
   },
   {
-    id: "collections-prioritisation-models",
+    id: "collections-prioritization-model",
     title: "Collections Prioritisation Models",
     description:
       "Built collections prioritisation scorecards across four African markets (Kenya, Uganda, South Africa, Zambia) as production LightGBM models running through the ModelGarden get/validate/transform/apply pipeline. The models rank delinquent accounts by expected recovery so collections effort can be focused where it has the highest yield. The workstream covered feature engineering against the shared feature store, per-country model training and calibration, and integration into the wider collections operations workflow.",

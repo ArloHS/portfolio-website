@@ -4,10 +4,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Code, Database, LineChart, ChevronRight, GraduationCap, Award, BookOpen, BarChart3, Brain, Cloud, Cog, Server, Zap, Calendar, Clock, MapPin, Briefcase } from "lucide-react"
+import { ArrowRight, Code, Database, LineChart, ChevronRight, GraduationCap, Award, BookOpen, BarChart3, Brain, Cloud, Cog, Server, Zap, Calendar, Clock, MapPin, Briefcase, School, MessageSquareText } from "lucide-react"
 const workExperiences = [{ id: "artefact", company: "Artefact (prev AdvanceGuidance)", logo: "/images/artefact.jpg", role: "Senior Machine Learning Engineer", startDate: "2026-09", endDate: null, location: "South Africa", companyDescription: "Artefact is a global data and AI consulting firm. Following its acquisition of Cape Town-based AdvanceGuidance, Artefact South Africa helps organisations turn data and artificial intelligence into scalable business solutions.", jobDescription: "As a Senior Machine Learning Engineer, I build production-grade machine learning systems with reliable data pipelines, model deployment, MLOps, CI/CD, monitoring, and observability.", technologies: ["Python", "SQL", "MLOps", "Machine Learning", "Generative AI", "Kubernetes", "CI/CD"] }, { id: "unifi-africa", company: "Unifi Africa", logo: "/images/unifi.png", role: "Data Scientist", startDate: "2026-01", endDate: "2026-09", location: "South Africa", companyDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.", jobDescription: "I apply machine learning and statistical modeling to improve collections, credit risk, and customer outcomes.", technologies: ["Python", "SQL"] }]
 const getSortedWorkExperiences = () => workExperiences
-const formatDateRange = (start: string, end: string | null) => `${start} - ${end || "Present"}`
+const formatMonth = (ym: string) => new Date(ym + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" })
+const formatDateRange = (start: string, end: string | null) => `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`
 const calculateDuration = (start: string, end: string | null): string => {
   if (!end) return "Current"
 
@@ -30,7 +31,7 @@ const calculateDuration = (start: string, end: string | null): string => {
   const monthPart = months === 1 ? "1 month" : `${months} months`
   return `${yearPart}, ${monthPart}`
 }
-const getWorkProjects = (_id: string) => [{ id: "model-health-dashboard" }, { id: "collections-prioritization-model" }, { id: "organogram" }, { id: "scorecard-builder" }]
+const getWorkProjects = (id: string) => id === "unifi-africa" ? [{ id: "model-health-dashboard" }, { id: "collections-prioritization-model" }, { id: "organogram" }, { id: "scorecard-builder" }] : []
 
 export default function Home() {
   return (
@@ -158,7 +159,7 @@ export default function Home() {
             <Link href="/university" className="block">
               <Card className="h-full transition-all hover:shadow-lg hover:-translate-y-1">
                 <CardContent className="p-6">
-                  <Database className="h-12 w-12 mb-4 text-teal-600" />
+                  <GraduationCap className="h-12 w-12 mb-4 text-teal-600" />
                   <h3 className="text-xl font-bold mb-2">My Degrees & Courses</h3>
                   <p className="text-slate-600 dark:text-slate-400">
                     View my Bachelor's and Master's degrees with all courses and modules.
@@ -170,7 +171,7 @@ export default function Home() {
             <Link href="/school" className="block">
               <Card className="h-full transition-all hover:shadow-lg hover:-translate-y-1">
                 <CardContent className="p-6">
-                  <Code className="h-12 w-12 mb-4 text-teal-600" />
+                  <School className="h-12 w-12 mb-4 text-teal-600" />
                   <h3 className="text-xl font-bold mb-2">School Achievements</h3>
                   <p className="text-slate-600 dark:text-slate-400">
                     Explore my high school journey, including key achievements and skills developed.
@@ -182,7 +183,7 @@ export default function Home() {
             <Link href="/work" className="block">
               <Card className="h-full transition-all hover:shadow-lg hover:-translate-y-1">
                 <CardContent className="p-6">
-                  <LineChart className="h-12 w-12 mb-4 text-teal-600" />
+                  <Briefcase className="h-12 w-12 mb-4 text-teal-600" />
                   <h3 className="text-xl font-bold mb-2">Work Experience</h3>
                   <p className="text-slate-600 dark:text-slate-400">
                     Check out my work experience, from internships to projects that sharpened my skills.
@@ -284,7 +285,7 @@ export default function Home() {
 
               {/* NLP & Language Models */}
               <SkillCard
-                icon={<Database className="h-8 w-8 text-indigo-600" />}
+                icon={<MessageSquareText className="h-8 w-8 text-indigo-600" />}
                 title="Natural Language Processing"
                 gradient="from-indigo-50 to-indigo-100 dark:from-indigo-950 dark:to-indigo-900"
                 skills={[
@@ -364,7 +365,7 @@ export default function Home() {
         title="Collections Prioritisation Models"
         description="Multi-country LightGBM collections scorecards ranking delinquent accounts by expected recovery across Kenya, Uganda, South Africa and Zambia."
         imageUrl="/images/unifi_collections.jpg"
-        projectId="collections-prioritisation-models"
+        projectId="collections-prioritization-model"
       />
       <ProjectCard
         title="Feature Store & Scoring Engine Refactor"

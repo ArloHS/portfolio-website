@@ -20,10 +20,15 @@ import {
   Clock,
   MapPin,
   ChevronRight,
+  Github,
+  Linkedin,
+  Dumbbell,
+  Gamepad2,
 } from "lucide-react"
 const workExperiences = [{ id: "artefact", company: "Artefact (prev AdvanceGuidance)", logo: "/images/artefact.jpg", role: "Senior Machine Learning Engineer", startDate: "2026-09", endDate: null, location: "South Africa", companyDescription: "Artefact is a global data and AI consulting firm. Following its acquisition of Cape Town-based AdvanceGuidance, Artefact South Africa helps organisations turn data and artificial intelligence into scalable business solutions.", jobDescription: "As a Senior Machine Learning Engineer, I build production-grade machine learning systems with reliable data pipelines, model deployment, MLOps, CI/CD, monitoring, and observability.", technologies: ["Python", "SQL", "MLOps", "Machine Learning", "Generative AI", "Kubernetes", "CI/CD"] }, { id: "unifi-africa", company: "Unifi Africa", logo: "/images/unifi.png", role: "Data Scientist", startDate: "2026-01", endDate: "2026-09", location: "South Africa", companyDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.", jobDescription: "Unifi is a technology-led lending business that provides accessible personal credit across African markets. Its operating model combines digital products, local country teams, credit governance, and data-driven decision-making to manage portfolios responsibly at scale. Working across five country portfolios meant that the analytical work had to be both technically robust and operationally useful: models needed to perform in production, risk decisions needed clear governance, and insights needed to make sense in each local market.", technologies: ["Python", "SQL"] }]
 const getSortedWorkExperiences = () => workExperiences
-const formatDateRange = (start: string, end: string | null) => `${start} - ${end || "Present"}`
+const formatMonth = (ym: string) => new Date(ym + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" })
+const formatDateRange = (start: string, end: string | null) => `${formatMonth(start)} - ${end ? formatMonth(end) : "Present"}`
 const calculateDuration = (start: string, end: string | null): string => {
   if (!end) return "Current"
 
@@ -46,7 +51,7 @@ const calculateDuration = (start: string, end: string | null): string => {
   const monthPart = months === 1 ? "1 month" : `${months} months`
   return `${yearPart}, ${monthPart}`
 }
-const getWorkProjects = (_id: string) => [{ id: "model-health-dashboard" }, { id: "collections-prioritization-model" }, { id: "organogram" }, { id: "scorecard-builder" }]
+const getWorkProjects = (id: string) => id === "unifi-africa" ? [{ id: "model-health-dashboard" }, { id: "collections-prioritization-model" }, { id: "organogram" }, { id: "scorecard-builder" }] : []
 
 export default function AboutPage() {
   return (
@@ -138,13 +143,13 @@ export default function AboutPage() {
                               />
                             </div>
                           </div>
-                          <div className="flex-1">
+                          <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <h3 className="text-xl font-semibold group-hover:text-teal-600 transition-colors">{work.company}</h3>
+                              <div className="min-w-0">
+                                <h3 className="text-xl font-semibold break-words group-hover:text-teal-600 transition-colors">{work.company}</h3>
                                 <p className="text-teal-600 dark:text-teal-400 font-medium">{work.role}</p>
                               </div>
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 flex-shrink-0">
                                 {!work.endDate && (
                                   <Badge className="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200">Current</Badge>
                                 )}
@@ -300,7 +305,7 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <Code className="h-5 w-5 text-teal-600" />
+                  <Github className="h-5 w-5 text-teal-600" />
                   <div>
                     <p className="font-medium">GitHub</p>
                     <a
@@ -314,7 +319,7 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <Database className="h-5 w-5 text-teal-600" />
+                  <Linkedin className="h-5 w-5 text-teal-600" />
                   <div>
                     <p className="font-medium">LinkedIn</p>
                     <a
@@ -468,7 +473,7 @@ export default function AboutPage() {
                 </div>
                 <div className="text-center">
                   <div className="bg-teal-100 dark:bg-teal-900 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                    <Code className="h-8 w-8 text-teal-600" />
+                    <Dumbbell className="h-8 w-8 text-teal-600" />
                   </div>
                   <h3 className="font-semibold mb-2">Sports & Exercise</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -478,7 +483,7 @@ export default function AboutPage() {
                 </div>
                 <div className="text-center">
                   <div className="bg-teal-100 dark:bg-teal-900 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                    <Database className="h-8 w-8 text-teal-600" />
+                    <Gamepad2 className="h-8 w-8 text-teal-600" />
                   </div>
                   <h3 className="font-semibold mb-2">Gaming</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400">
